@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Path Log In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="page">
+    <div class="screen active" id="login">
+      <div class="hero">
+        <h1>Welcome Back</h1>
+        <p>Enter your details to sign in</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="name@example.com" />
+          <span class="error" id="login-email-err"></span>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" />
+          <span class="error" id="login-pass-err"></span>
+        </div>
+
+        <div class="check-row">
+          <div class="checkbox" id="cb-login" onclick="toggleCheckbox('cb-login', 'login-pass')"></div>
+          <span onclick="toggleCheckbox('cb-login', 'login-pass')">Show Password</span>
+        </div>
+
+        <span class="error" id="login-firebase-err"></span>
+
+        <button class="btn" id="login-btn" onclick="handleLogin()">Sign In</button>
+
+      </div>
+
+      <p class="footer-text">
+        Don't have an account? <a onclick="showScreen('signup')">Sign up</a>
+      </p>
+
+      <p class="footer-text">
+        <a onclick="showScreen('forgot-password')">Forgot Password?</a>
+      </p>
+
+    </div>
+
+    <div class="screen" id="forgot-password">
+
+      <button class="back-btn" onclick="showScreen('login')">&#8592;</button>
+
+      <div class="hero">
+        <h1>Reset Password</h1>
+        <p>Enter your email to receive a reset link</p>
+      </div>
+
+      <div class="card">
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="reset-email" placeholder="name@example.com" />
+          <span class="error" id="reset-email-err"></span>
+        </div>
+
+        <span class="error" id="reset-firebase-err"></span>
+
+        <button class="btn" id="reset-btn" onclick="handlePasswordReset()">Send Reset Link</button>
+
+      </div>
+
+    </div>
+
+    <div class="screen" id="reset-sent">
+      <div class="hero hero-spaced">
+        <h1>Check Your Email 📧</h1>
+        <p id="reset-email-display"></p>
+        <p class="reset-note">We've sent a password reset link to your email. Please check your inbox and follow the instructions.</p>
+      </div>
+      <button class="btn success-btn" onclick="showScreen('login')">Back to Login</button>
+    </div>
+
+    <div class="screen" id="signup">
+
+      <button class="back-btn" onclick="showScreen('login')">&#8592;</button>
+
+      <div class="hero">
+        <h1>Create Account</h1>
+        <p>Join us to get started</p>
+      </div>
+
+      <div class="card">
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="name@example.com" />
+          <span class="error" id="signup-email-err"></span>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signup-pass" placeholder="••••••••" />
+          <span class="error" id="signup-pass-err"></span>
+        </div>
+
+        <div class="check-row">
+          <div class="checkbox" id="cb-signup" onclick="toggleCheckbox('cb-signup', 'signup-pass', 'signup-confirm')"></div>
+          <span onclick="toggleCheckbox('cb-signup', 'signup-pass', 'signup-confirm')">Show Password</span>
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-confirm" placeholder="••••••••" />
+          <span class="error" id="signup-confirm-err"></span>
+        </div>
+
+        <div class="check-row">
+          <div class="checkbox" id="cb-terms" onclick="toggleCheckbox('cb-terms')"></div>
+          <span onclick="toggleCheckbox('cb-terms')">
+            I agree to the <a href="#">Terms and Conditions</a>
+          </span>
+        </div>
+        <span class="error" id="terms-err"></span>
+
+        <span class="error" id="signup-firebase-err"></span>
+
+        <button class="btn" id="signup-btn" onclick="handleSignup()">Sign Up</button>
+
+      </div>
+
+      <p class="footer-text">
+        Already have an account? <a onclick="showScreen('login')">Sign in</a>
+      </p>
+
+    </div>
+
+    <div class="screen" id="success">
+      <div class="hero hero-spaced">
+        <h1>Nakapasok Kana Nigga! 🎉</h1>
+        <p id="success-email"></p>
+      </div>
+      <button class="btn success-btn" onclick="handleLogout()">Log Out</button>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
